@@ -36,30 +36,48 @@ Ziel: Ein Durchlauf von Stadt zu Stadt dauert 10 bis 20 Minuten.
 
 Die Welt besteht aus Gebieten, die über Kartenränder (Edge-Warps) verbunden sind. Innenräume sind eigene Maps, die man über Türen betritt und verlässt.
 
-### Stadt (ca. 100x80 Tiles)
+### Stadt
 
 | Viertel | Lage | Orte |
 | --- | --- | --- |
 | Zentrum | Norden | Turm mit Gildeneingang, Turmplatz mit Brunnen |
 | Handwerksviertel | Westen | Schmiede, Ausrüstungsladen, Lager, Schreinerei (gesperrt) |
-| Marktviertel | Osten | Alchemist, Taverne, Marktstände mit wechselnden Händlern |
-| Wohnviertel | Süden | Dein Haus, Nachbarhäuser, kleiner Park |
-| Stadttor | Süden | Ausgang zu den Feldern |
+| Marktviertel | Osten | Kräuterstube, Taverne, Marktstände und Ausfallstraße zum Hof |
+| Wohnviertel | Süden | Nachbarhäuser, kleiner Park. Das frühere Spielerhaus ist ein nicht betretbares Wohnhaus. |
+| Stadttor | Süden | Die Startstraße liegt davor. Der Weg durch den Torbogen ist frei. |
 
 ### Gebiete außerhalb
 
-| Gebiet | Lage | Inhalt | Status |
+| Gebiet | Lage | Inhalt | Zugang |
 | --- | --- | --- | --- |
-| Trainingsgelände | Nordwest, neben dem Turm | Übungspuppen, Zielscheiben, Skills testbar ohne EXP | Phase 3 |
-| Wald | Westen | Kräuter und Holz sammeln, Bach, versteckter Pfad | Phase 3 |
-| See mit Steg | Osten | Angeln (später) | gesperrt |
-| Felder und Obstgarten | Süden, hinter dem Stadttor | Anbau (später) | gesperrt |
+| Trainingsgelände | Nordwesten | Übungspuppen, Zielscheiben und Skills ohne EXP | Offen |
+| Wald | Westen | Kräuter, Holz, Bach und versteckter Pfad | Offen |
+| Alter Hof | Östlich vom Turm, über die Marktstraße | Hofhaus, verwildertes Feld und Wasser | Mit Miras Schlüssel |
+| See mit Steg | Hinter dem Hof an dessen östlichem Rand | Später: Angeln | Gesperrt |
+| Südliche Felder | Hinter der Startstraße | Später: Anbau | Gesperrt |
+| Streuobstgarten | Südwesten | Heckenbeeren und Ada | Offen |
 
-### Gildenhalle (Turm, Ebene 0)
+### Dein Hof
 
-- **Erdgeschoss:** Empfangstresen mit Mira (Klassenwahl, Aufträge, Rang), Gildenbrett, Tische mit Abenteurer-NPCs, Küchentheke mit Buff-Essen, Kamin, Treppe nach oben
-- **Obergeschoss:** großes Tor zu Ebene 1, Torwächter, Teleportkristall, Tafel mit Fortschritt
-- Ohne gewählte Klasse bleibt das Tor geschlossen
+- Die Straße vom Turmplatz nach Osten führt zum Hof. Vor der Anmeldung und Klassenwahl versperrt ein Zaun den Weg.
+- Das Hofhaus hat ein schiefes Dach, Löcher, gesprungene Scheiben und eine verwitterte Tür. Drinnen stehen ein altes Bett und die gemeinsame Lagertruhe. Es gibt Spinnweben und eine Pfütze.
+- Rundherum liegen Unkraut, Steine, Baumstümpfe, ein kaputter Zaun und Wasser am Rand. Das Feld ist **30 × 20 Tiles** groß. Die Fläche ist für den späteren Anbau vorgesehen. Gärtnern geht noch nicht.
+- Das Bett speichert und lässt dich am nächsten Morgen aufwachen. Die Truhe teilt ihren Inhalt mit dem Stadtlager.
+- Bei alten Spielständen zieht das bisherige Zuhause auf den Hof um. Fortschritt und Lagerinhalt bleiben erhalten.
+
+| Hauszustand | Stand |
+| --- | --- |
+| Kaputt | Startzustand |
+| Repariert | Für spätere Aufträge vorbereitet |
+| Ausgebaut | Für spätere Schreinerei-Aufträge vorbereitet |
+
+### Offene Gildenhalle (Turm, Ebene 0)
+
+- Eingang, Empfang, Gildenbrett, Speisesaal, offene Küche und Kaminecke liegen in einer Halle von etwa **40 × 30 Tiles**.
+- Die breite Treppe führt zu Fuß auf die Galerie. Dort stehen Benno, das Tor zu Ebene 1, der Reisekristall und die Fortschrittstafel.
+- Man kann unter der Galerie hindurchlaufen. Oben begrenzen Brüstung und Kanten den Weg. Die Kamera folgt ohne Schnitt; beim Wechsel steht kurz der Bereichsname im Bild.
+- Nur am Stadtausgang und am Dungeon-Tor verlässt man die Halle regulär. Der aktivierte Reisekristall bleibt eine Abkürzung nach Brückenrast.
+- Ohne gewählte Klasse bleibt Tor I verschlossen. Die Tagesabläufe laufen weiter.
 
 ## Turm
 
@@ -169,7 +187,7 @@ Alle Preise, Drops und Werte stehen in einer zentralen Balance-Datei. Rucksack-A
 
 ## Inventar und Lager
 
-Die Tasche begleitet die Figur in den Turm. Die Truhe im Haus und das Lager im Handwerksviertel greifen auf denselben Vorrat zu.
+Die Tasche begleitet die Figur in den Turm. Die Truhe im Hofhaus und das Lager im Handwerksviertel greifen auf denselben Vorrat zu.
 
 | Rucksack | Plätze | Preis für den Ausbau |
 | --- | ---: | ---: |
@@ -197,7 +215,7 @@ Die Tasche begleitet die Figur in den Turm. Die Truhe im Haus und das Lager im H
 
 **Lager und Werkstätten**
 
-- Die Truhe im Haus und das Stadtlager zeigen denselben Bestand. Einlagern und Entnehmen geht per Klick oder Ziehen.
+- Die Truhe im Hofhaus und das Stadtlager zeigen denselben Bestand. Einlagern und Entnehmen geht per Klick oder Ziehen.
 - **Material einlagern** verschiebt nur Materialien, die bereits im Lager liegen, solange Platz ist. Favoriten und andere Gegenstände bleiben in der Tasche.
 - Schmiede und Alchemist nutzen Material aus Tasche und Lager automatisch für Upgrades und Rezepte. Das Material muss nicht vorher abgeholt werden.
 - Tasche, Rucksack-Ausbau, Favoriten, Schnellzugriff und Lager bleiben im Spielstand erhalten.
@@ -206,14 +224,15 @@ Die Tasche begleitet die Figur in den Turm. Die Truhe im Haus und das Lager im H
 
 ## Charaktererstellung
 
-Die Charaktererstellung ist der erste Eindruck des Spiels: Titelbildschirm, Figur gestalten, Ankunft in der Stadt, Klassenwahl bei Mira.
+Das Spiel beginnt vor dem Stadttor. Nach der Charaktererstellung kannst du sofort selbst loslaufen.
 
 **Ablauf**
 
 1. Titelbildschirm mit dem Turm im Hintergrund, Wolken ziehen vorbei: Neues Spiel, Fortsetzen, Optionen
 2. Figur gestalten: links große animierte Vorschau (in 4 Richtungen drehbar), rechts die Optionen
-3. Intro: Ankunft am Stadttor, kurzer Dialog, Questhinweis zur Gilde
-4. Klassenwahl bei Mira in der Gildenhalle
+3. Auf der Straße vor dem Stadttor erscheint der Hinweis „Melde dich bei der Gilde im Turm an.“ Die Straße und der Marker führen zur Gilde.
+4. Bei Mira melden und eine Klasse wählen. Danach erhältst du den Hofschlüssel.
+5. „Dein neues Zuhause“ führt zum Hof im Osten. Der Auftrag endet beim Betreten des Hofhauses.
 
 **Optionen beim Gestalten**
 
@@ -276,8 +295,8 @@ Die Stadt verändert sich sichtbar über den Tag. Die Spieluhr und der Wochentag
 | Regel | Wert |
 | --- | --- |
 | Ein Spieltag | 20 Minuten aktive Spielzeit, von 06:00 bis 02:00 Uhr |
-| Schlafen | Bett im Haus oder im Gildenschlafsaal. Es ist danach 06:00 Uhr. |
-| Um 02:00 Uhr im Freien | Du wachst im Haus auf und verlierst 5 % deines Goldes (mindestens 1 G, wenn du Gold hast). |
+| Schlafen | Bett im Hofhaus. Es ist danach 06:00 Uhr. |
+| Um 02:00 Uhr im Freien | Du wachst im Hofhaus auf, vor der Schlüsselübergabe in der Gildenhalle. Du verlierst 5 % deines Goldes (mindestens 1 G, wenn du Gold hast). |
 | Um 02:00 Uhr drinnen | Ein neuer Tag beginnt ohne Goldverlust. |
 
 - In Stadt, Wald, Trainingsgebiet und sicheren Innenräumen läuft die Uhr. In Turmkammern und am Checkpoint pausiert sie.
@@ -424,7 +443,7 @@ Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, di
 
 ## Roadmap und offene Fragen
 
-Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind ebenfalls fertig.
+Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind ebenfalls fertig. Neuer Einstieg, eigener Hof und die offene Gildenhalle ersetzen die frühere Fassung.
 
 | Etappe | Inhalt | Stand |
 | --- | --- | --- |
@@ -438,8 +457,9 @@ Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind eb
 | Stadtgärten und Licht | Blumenbeete, Laternen, manuelle Lichtstimmung | Fertig |
 | Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Fertig |
 | Phase 8 | NPC-Beziehungen, Geschenke, Gefallen und Herz-Szenen | Fertig |
+| Hof-Umbau | Start vor dem Stadttor, Hofschlüssel, Hofhaus und offene Gildenhalle | Fertig |
 
-**Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
+**Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Hofreparaturen, Gärtnern auf dem Hof, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
 
 **Offene Fragen**
 
