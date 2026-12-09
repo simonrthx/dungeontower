@@ -440,7 +440,10 @@ Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, di
 - **Minimap:** wird pro Gebiet einmal aus den Map-Layern erzeugt und gecacht
 - **Balance:** alle Zahlen in einer zentralen Balance-Datei
 - **Spielstand:** localStorage mit Versionsnummer: Gebiet, Position, Inventar, Fortschritt, erkundete Bereiche, Beziehungen, Uhrzeit
-- **Debug-Menü (F2):** unverwundbar, Gold/Items/EXP geben, zu Ebene X springen, Gegner spawnen, Hitboxen anzeigen
+- **Debug-Menü (F2):** Schnelle Testaktionen bleiben verfügbar.
+- **Entwickler-Konsole (^ / Backtick):** Öffnet ein Pixel-Panel, pausiert das Spiel und sperrt Spieleingaben. Pfeiltasten holen frühere Befehle zurück. Tab ergänzt Befehle und IDs.
+- **Dev-Spielstände:** Speichern und Laden in eigenen Test-Slots. Ein Reset braucht eine Bestätigung. Der öffentliche Build ignoriert den URL-Schalter und enthält keine Konsole.
+- **Testszenarien:** Frischer Start, Mira, Treppe zu Ebene 5, Hof, Nachtstadt und Endgame. [Befehlsübersicht und Startanleitung](dev-console.md).
 - **Doku für Codex:** AGENTS.md (Architektur, Konventionen, Start), /docs/game-design.md (dieses Dokument), /docs/assets.md
 
 ## Roadmap und offene Fragen
@@ -460,6 +463,8 @@ Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind eb
 | Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Fertig |
 | Phase 8 | NPC-Beziehungen, Geschenke, Gefallen und Herz-Szenen | Fertig |
 | Hof-Umbau | Start vor dem Stadttor, frei zugänglicher Hof, Hofhaus mit Schlüssel und offene Gildenhalle | Fertig |
+
+| Entwickler-Konsole | Hilfe, Verlauf, ID-Vervollständigung, Test-Slots und sechs Szenarien | Fertig |
 
 **Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Hofreparaturen, Gärtnern auf dem Hof, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
 
