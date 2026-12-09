@@ -404,7 +404,7 @@ Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, di
 
 ## Roadmap und offene Fragen
 
-Phase 1 bis 5 und das Inventar-Update sind umgesetzt. Phase 6 ist geplant.
+Phase 1 bis 6 und das Inventar-Update sind umgesetzt. Als Nächstes folgt das Stadtleben mit Tag und Nacht.
 
 | Etappe | Inhalt | Stand |
 | --- | --- | --- |
@@ -414,7 +414,7 @@ Phase 1 bis 5 und das Inventar-Update sind umgesetzt. Phase 6 ist geplant.
 | Phase 4 | Kern-Loop, Kampfgefühl, Ebenen 1 bis 5, Checkpoint, Loot, Talente, Gildenrang | Fertig |
 | Phase 5 | Titelbildschirm, Charaktererstellung, Klassenwahl-Zeremonie | Fertig |
 | Inventar-Update | Tasche, Rucksack-Ausbau, Lager, Materialzugriff | Fertig |
-| Phase 6 | Musik, Effekte, Umgebungsgeräusche | Geplant |
+| Phase 6 | Musik, Effekte, Umgebungsgeräusche und Audio-Optionen | Fertig |
 | Phase 7 | Tag/Nacht, Öffnungszeiten, NPC-Tagesabläufe | Geplant |
 | Phase 8 | NPC-Beziehungen, Geschenke, Herz-Szenen | Geplant |
 
