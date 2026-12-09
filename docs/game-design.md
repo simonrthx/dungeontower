@@ -281,16 +281,27 @@ Ein Spieltag dauert etwa 20 Minuten Echtzeit und läuft von 6:00 bis 2:00 Uhr. D
 - Wer um 2:00 Uhr noch draußen ist, bricht zusammen und wacht zu Hause auf (kleiner Goldverlust)
 - 7 Wochentage, später Jahreszeiten
 
-**Licht**
+**Stadtlicht und Stadtgärten im Playtest**
+
+| Ort | Blumen und Laternen |
+| --- | --- |
+| Turmplatz | Helle Steinbeete mit Rosen und Lavendel. Hohe Bronzelaternen am Platz und am Gildeneingang. |
+| Markt | Terrakottagefäße, kräftige Blüten und dunkle Eisenlaternen. |
+| Wohnviertel und Lindenpark | Holzbeete, lockere Wildblumen und niedrigere Gartenlaternen. |
+
+- **L** oder **Pause → Lichtstimmung** wechselt zwischen **Tageslicht** und **Abendblau**. Die Auswahl bleibt gespeichert.
+- Im Abendblau zeichnen Laternen warme Lichtflecken auf den Weg. Fenster und Kamin leuchten. Der Brunnen und der Teich spiegeln Licht.
+- Figuren, Wege und Schilder bleiben lesbar. Die Option **Weniger Bewegung** beruhigt flackerndes Licht.
+- Die Umschaltung ist rein visuell. Sie ändert weder Uhrzeit noch Ladenzeiten, NPCs oder Kampfwerte.
+
+**Geplanter Tag/Nacht-Ablauf**
 
 | Tageszeit | Uhrzeit | Wirkung |
 | --- | --- | --- |
-| Morgen | 6 bis 9 Uhr | leicht rosé-goldener Ton |
-| Tag | 9 bis 17 Uhr | normale Farben |
-| Abend | 17 bis 20 Uhr | warmes Orange, lange Schatten |
-| Nacht | 20 bis 2 Uhr | dunkelblauer Ton, Laternen und Fenster leuchten |
-
-Lichtquellen (Laternen, Fenster, Brunnen, Kamin) bekommen weiche Lichtkreise, die nachts sichtbar werden.
+| Morgen | 6 bis 9 Uhr | Roségoldenes Licht |
+| Tag | 9 bis 17 Uhr | Helle Farben |
+| Abend | 17 bis 20 Uhr | Warmes Orange und lange Schatten |
+| Nacht | 20 bis 2 Uhr | Kühles Blau. Laternen und Fenster leuchten. |
 
 **Leben in der Stadt**
 
@@ -353,6 +364,7 @@ Die gesamte Oberfläche ist ein Pixel-Overlay im Spiel, nicht HTML um das Spielf
 | M | Weltkarte mit Fog of War |
 | N | Minimap ein/aus |
 | Esc | Pause, Optionen |
+| L | Tageslicht und Abendblau umschalten |
 | F1 | UI-Galerie (Entwicklung) |
 | F2 | Debug-Menü (Entwicklung) |
 
@@ -415,7 +427,8 @@ Phase 1 bis 6 und das Inventar-Update sind umgesetzt. Als Nächstes folgt das St
 | Phase 5 | Titelbildschirm, Charaktererstellung, Klassenwahl-Zeremonie | Fertig |
 | Inventar-Update | Tasche, Rucksack-Ausbau, Lager, Materialzugriff | Fertig |
 | Phase 6 | Musik, Effekte, Umgebungsgeräusche und Audio-Optionen | Fertig |
-| Phase 7 | Tag/Nacht, Öffnungszeiten, NPC-Tagesabläufe | Geplant |
+| Stadtgärten und Licht | Blumenbeete, Laternen, manuelle Lichtstimmung | Fertig |
+| Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Geplant |
 | Phase 8 | NPC-Beziehungen, Geschenke, Herz-Szenen | Geplant |
 
 **Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
