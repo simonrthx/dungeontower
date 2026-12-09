@@ -541,7 +541,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cold);outline-offse
 
 .locationBanner.guildZone{padding:4px 8px;top:calc(var(--hud-top) + 10px);font-size:10px;}
 
-</style><meta name="turm-build" content="alter-hof-gildenhalle">
+.farmWindowView{display:block;width:min(100%,360px);height:auto;margin:8px auto 12px;image-rendering:pixelated;border:3px solid #6c4a43;box-shadow:0 0 0 2px #2c2333;}
+
+</style><meta name="turm-build" content="alter-hof-offener-weg">
 </head>
 <body><main id="hud" aria-label="Turm der Prüfungen">
  <div class="stage">
@@ -2962,8 +2964,8 @@ const TowerOldFarm=(()=>{
   }
   return {
    id:'farm',region:'farm',regionType:'overworld',name:'Alter Hof',section:'Osten · Alter Hof',theme:'city',mood:'pastoral',
-   width:WIDTH,height:HEIGHT,unlockCondition:farmGate,atlas:{x:.69,y:.47,name:'Alter Hof'},spawn:[...POI.farmArrival],
-   field,obstacles,pond:{x:784,y:584,w:192,h:148},
+   width:WIDTH,height:HEIGHT,atlas:{x:.69,y:.47,name:'Alter Hof'},spawn:[...POI.farmArrival],
+   farmNotice:{x:83,y:540},field,obstacles,pond:{x:784,y:584,w:192,h:148},
    edgeWarps:[west,east],blocks,props,
    layers:[
     L('grass',0,0,WIDTH,HEIGHT,'park'),
@@ -2976,6 +2978,8 @@ const TowerOldFarm=(()=>{
    districts:[district('farmyard','Hofplatz',108,148,329,309),district('field','Brachliegendes Feld',448,117,482,333),district('pond','Hofteich',699,605,286,155)],
    spots:[
     {id:'farmhouseDoor',x:POI.farmhouseDoor[0],y:POI.farmhouseDoor[1],label:'Altes Bauernhaus betreten',to:'farmhouse',at:[...POI.farmhouseSpawn],type:'portal',style:'buildingDoor'},
+    A('farmNotice',83,560,'Verwittertes Hofschild lesen',{style:'none'}),
+    A('farmWindow',328,334,'Durch das Seitenfenster sehen',{style:'none'}),
     A('farmField',449,459,'Das verwilderte Feld ansehen',{style:'sign',text:'Dreißig mal zwanzig Felder zwischen altem Zaun, Baumstümpfen und Steinen. Werkzeuge und Samen kommen später.'}),
     A('farmPond',783,649,'Am Hofteich verweilen',{text:'Frösche springen zwischen die Seerosen. Das klare Wasser wird dem Hof einmal nützlich sein.'}),
     A('farmTools',351,381,'Altes Werkzeug ansehen',{text:'Ein stumpfer Spaten und ein gebrochener Rechen. Für diese Arbeit braucht es brauchbares Werkzeug.'}),
@@ -2990,7 +2994,7 @@ const TowerOldFarm=(()=>{
  function houseMap(){
   return {
    id:'farmhouse',region:'farm',name:'Altes Bauernhaus',section:'Alter Hof · Bauernhaus',theme:'guild',mood:'hearth',
-   width:640,height:400,spawn:[...POI.farmhouseSpawn],nightRest:[...POI.farmBed],
+   unlockCondition:farmGate,width:640,height:400,spawn:[...POI.farmhouseSpawn],nightRest:[...POI.farmBed],
    props:[
     P('farmFloorDamage',118,183,400,145),P('farmFloorDamage',240,203,166,91,{variant:'rug'}),
     P('bed',145,96,76,67),P('table',400,142,88,37),P('shelf',488,93,61,44),P('crate',445,252,31,20),
@@ -3015,7 +3019,7 @@ const TowerOldFarm=(()=>{
  function install(maps,regions=null,edges=null){
   if(!maps?.city||registered.has(maps))return maps;
   const old=maps.city.edgeWarps?.find(e=>e.edge==='east'&&e.toRegion==='lake'),lo=old?.range?.[0]??536,hi=old?.range?.[1]??624;
-  const cityEast=W('city','east',lo,hi,'farm','west',farmGate,'Das Osttor ist verschlossen. Mira hat den Hofschlüssel.');
+  const cityEast=W('city','east',lo,hi,'farm','west');
   const farmWest=W('farm','west',lo,hi,'city','east'),farmEast=W('farm','east',536,624,'lake','west','lakeRoadOpen','Der Weg zum Nebelweiher bleibt vorerst gesperrt.');
   const lakeWest=W('lake','west',536,624,'farm','east');
   maps.farm??=farmMap({west:farmWest,east:farmEast});
@@ -3028,8 +3032,7 @@ const TowerOldFarm=(()=>{
    const oldSign=maps.lake.signs?.find(s=>s.text==='‹ STADT');if(oldSign)oldSign.text='‹ ALTER HOF';
   }
   const sign=maps.city.signs?.find(s=>typeof s.text==='string'&&s.text.includes('SEE · GESPERRT'));
-  if(sign)Object.assign(sign,{text:'OSTTOR · ALTER HOF ›',style:'plain',x:Math.min(maps.city.width-88,sign.x)});
-  maps.city.props.push(P('farmFence',maps.city.width-36,lo+7,27,hi-lo-14,{axis:'vertical',showWhen:'farmLocked',variant:'gate'}));
+  if(sign)Object.assign(sign,{text:'ALTER HOF ›',style:'plain',x:Math.min(maps.city.width-88,sign.x)});
   if(regions){
    const {id,name,width,height,theme,mood,unlockCondition,atlas}=maps.farm;
    regions.farm={id,name,width,height,theme,mood,unlockCondition,atlas};
@@ -3207,7 +3210,7 @@ const TowerOldFarm=(()=>{
   R(g,8,ry+1,w-16,3,'#704e43');
   for(const [i,d] of [[11,5],[49,2],[w-27,3]])R(g,i,ry+2,d,4,'#9f7753');
  }
- function drawHouse(g,w,h){
+ function drawHouse(g,w,h,unlocked=false){
   const e=66,b=h-8,cx=w>>1;
   shadow(g,6,b-4,w-2,13,'#4540396d');
   R(g,13,e,w-26,b-e,'#493739');R(g,16,e+1,w-32,b-e-2,'#a6886c');
@@ -3227,7 +3230,15 @@ const TowerOldFarm=(()=>{
   R(g,cx-14,84,29,b-82,'#554039');R(g,cx-12,86,24,b-86,'#62483e');
   for(let xx=-10;xx<12;xx+=5)R(g,cx+xx,88,4,b-88,xx%3?'#7a5948':'#8c674d');
   R(g,cx-14,84,28,4,'#8f664c');R(g,cx-13,84,28,1,'#c1986d'); R(g,cx-12,102,27,3,'#624837');
-  R(g,cx+7,105,4,3,'#cfa161');R(g,cx+8,105,1,1,'#ead2a2');
+  if(unlocked){
+   R(g,cx-11,89,22,b-89,'#29222b');R(g,cx-10,b-8,20,7,'#514038');
+   R(g,cx-6,b-4,15,3,'#977449');R(g,cx-8,90,2,b-90,'#6f4f40');
+   shape(g,[[cx+8,90],[cx+18,97],[cx+18,b-3],[cx+8,b-1]],'#7b5743');
+   R(g,cx+16,100,1,b-105,'#af8059');R(g,cx+11,106,3,2,'#d7ad70');
+  }else{
+   R(g,cx+5,103,7,5,'#4d3b39');R(g,cx+7,102,3,1,'#cfa161');
+   R(g,cx+7,105,4,4,'#c59462');R(g,cx+8,106,1,2,'#553c38');
+  }
   R(g,cx-17,b-1,34,4,'#76675c');R(g,cx-16,b-1,32,2,'#b5a285');
   R(g,cx-20,b+3,40,3,'#73675d');R(g,cx-20,b+3,40,1,'#b5a286');
   R(g,cx-21,b+6,43,2,'#62594f');R(g,cx-19,b+6,39,1,'#b59d7c');
@@ -3286,7 +3297,7 @@ const TowerOldFarm=(()=>{
    else{R(g,u,v,3,1,'#40333966');if(i%8===0)R(g,u+2,v-2,4,1,'#a2866c8c');}
   }
  }
- function paintProp(g,p,t=0){
+ function paintProp(g,p,t=0,unlocked=false){
   const x=p.x|0,y=p.y|0,w=p.w|0,h=p.h|0,seed=hash(x,y);
   switch(p.kind){
    case 'farmField':{
@@ -3295,8 +3306,8 @@ const TowerOldFarm=(()=>{
     return true;
    }
    case 'farmHouse':{
-    const img=sprite(w,h+5,'house:'+w+':'+h,a=>drawHouse(a,w,h));
-    if(img)g.drawImage(img,x,y);else{g.save();g.translate(x,y);drawHouse(g,w,h);g.restore();}
+    const img=sprite(w,h+5,'house:'+w+':'+h+':'+unlocked,a=>drawHouse(a,w,h,unlocked));
+    if(img)g.drawImage(img,x,y);else{g.save();g.translate(x,y);drawHouse(g,w,h,unlocked);g.restore();}
     return true;
    }
    case 'farmStump':stump(g,x,y,w,h,seed);return true;
@@ -3685,6 +3696,8 @@ const TowerHomestead=(()=>{
  });
  const introText='Melde dich bei der Gilde im Turm an.';
  const deedText='Der Hof östlich vom Turm steht seit Jahren leer. Er gehört jetzt dir.';
+ const lockedDoor='Abgeschlossen. Durch die Fenster siehst du Staub und ein altes Bett.';
+ const abandonedNotice='Verlassen. Anfragen bei der Gilde.';
  const questTitle='Dein neues Zuhause';
  const legacyGuild=new Set(['guild','landing','commons','dorm','master','staff']);
  function cityRoad(city){
@@ -3708,6 +3721,7 @@ const TowerHomestead=(()=>{
   city.icons=city.icons.map(i=>i.id==='south-gate'?{...i,kind:'exit',text:'Stadttor',label:'Stadttor'}:i);
  }
  function owned(s){return s?.quests?.farmKey==='done';}
+ function notice(s){return owned(s)?'Hof von '+(s.profile?.name||'Anwärter'):abandonedNotice;}
  function normalize(s,old,maps){
   s.quests={...(s.quests||{})};
   const version=old?.v||0;
@@ -3734,7 +3748,7 @@ const TowerHomestead=(()=>{
   if(map!=='farmhouse'||s.quests.newHome!=='active'||!owned(s))return false;
   s.quests.newHome='done';return true;
  }
- return {introText,deedText,questTitle,stages,cityRoad,owned,normalize,grant,visit};
+ return {introText,deedText,lockedDoor,abandonedNotice,questTitle,stages,cityRoad,owned,notice,normalize,grant,visit};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=TowerHomestead;
 
@@ -5524,6 +5538,11 @@ class Game{
  }
  debug(action,value){
   if(!DEV_MODE)return false;
+  if(action==='farm-teleport')return this.go('farm');
+  if(action==='farm-key'){
+   if(!GameHomestead.grant(this.s)){this.msg('Du hast den Hofschlüssel bereits.');return false;}
+   this.save();this.msg('Hofschlüssel erhalten · Dein neues Zuhause');return true;
+  }
   if(action==='bag-fill')return this.debugFillBag();
   if(action==='bag-empty')return this.debugEmptyBag();
   if(action==='bag-size')return this.debugBagSize(Number(value));
@@ -5614,6 +5633,11 @@ class Game{
   if(this.dying)return 'blocked';
   if(!n)return 'none';
   if(this.s.map==='guild'&&(n.guildLevel||0)!==this.s.guildLevel)return 'blocked';
+  if(this.s.map==='farm'){
+   if(n.id==='farmhouseDoor'&&!GameHomestead.owned(this.s)){this.msg(GameHomestead.lockedDoor);return 'farmLockedDoor';}
+   if(n.id==='farmNotice'){this.msg(GameHomestead.notice(this.s));return 'farmNotice';}
+   if(n.id==='farmWindow')return 'farmWindow';
+  }
   if(n.requiresClear&&(!this.victory||this.roomLocked)){this.msg('Besiege den Boss und seine Helfer, um dieses Tor zu öffnen.');return 'blocked';}
   if(n.lockInCombat&&this.roomLocked){this.msg('Das Tor öffnet, wenn alle Gegner im Raum besiegt sind.');return 'blocked';}
   if(n.gather||n.discovery||n.id==='resetTraining')return GameField.interact(this,n);
@@ -7096,9 +7120,9 @@ function renderer(canvas,sheets){
   towerClouds(cx-67,y>150?75:y,134,t);
   if(y>150)towerClouds(cx-70,136,134,t+.17);
  }
- function prop(p,t,cold,lightMode='day',reducedMotion=false){
+ function prop(p,t,cold,lightMode='day',reducedMotion=false,ownedFarm=false){
   const {kind,x,y,w,h}=p;
-  if(typeof TowerOldFarm!=='undefined'&&TowerOldFarm.paintProp(g,p,reducedMotion?0:t))return;
+  if(typeof TowerOldFarm!=='undefined'&&TowerOldFarm.paintProp(g,p,reducedMotion?0:t,ownedFarm))return;
 
   if(kind==='swing'){
    const bottom=y+h,top=y+3,m=x+w*.5;
@@ -7801,12 +7825,13 @@ function renderer(canvas,sheets){
   }
   g.imageSmoothingEnabled=false;
   g.save();g.translate(-camX+jx,-camY+jy);
+  const ownedFarm=p.quests?.farmKey==='done';
   const openGuild=!!a.openGuild,guildPaint={area:a,time:t,player:p,level:p.guildLevel||0,reducedMotion};
   if(openGuild)TowerOpenGuild.ground(g,guildPaint);
   else if(wide)regionTerrain(a,bounds,t);else renderFloor(a,p.map);
   const districtLight={area:a,map:p.map,bounds,time:t,mode:lightMode,reducedMotion,weights:q.townLightWeights};
   if(typeof TowerDistrictLight!=='undefined')TowerDistrictLight.ground?.(g,districtLight);
-  const props=[...(a.props||[]),...(q.townDecor?.()||[])].filter(n=>n.showWhen!=='farmLocked'||p.quests?.farmKey!=='done').filter(n=>n.showWhen!=='farmOpen'||p.quests?.farmKey==='done').filter(n=>n.kind==='guildTower'&&wide?visible(n.x-80,0,n.w+160,n.y+n.h,38):visible(n.x,n.y,n.w,n.h,58)),underlay=new Set(['rug','runeCircle','pool','roots','garden','quay','towerBack','flowerBed','farmField','farmFloorDamage']);
+  const props=[...(a.props||[]),...(q.townDecor?.()||[])].filter(n=>n.kind==='guildTower'&&wide?visible(n.x-80,0,n.w+160,n.y+n.h,38):visible(n.x,n.y,n.w,n.h,58)),underlay=new Set(['rug','runeCircle','pool','roots','garden','quay','towerBack','flowerBed','farmField','farmFloorDamage']);
   if(p.map==='city'&&!wide){
    const treeSpots=[
     ['linden',8,20],['birch',41,17],['maple',141,21],['oak',169,19],
@@ -7821,7 +7846,7 @@ function renderer(canvas,sheets){
   }
   // Masks are returned to full opacity before interactable cues and health bars.
   if(!wide&&!openGuild)fixedDetails(a.palette||p.map,t);
-  props.forEach(n=>{if(underlay.has(n.kind)&&!n.guildLevel)prop(n,t,cold,lightMode,reducedMotion);});
+  props.forEach(n=>{if(underlay.has(n.kind)&&!n.guildLevel)prop(n,t,cold,lightMode,reducedMotion,ownedFarm);});
   if(!wide&&!openGuild)floorLighting(a,a.palette||p.map,t);
   for(const h of a.hazards||[])if(visible(h.x,h.y,h.w,h.h,15))drawHazard(q,h,t);
   for(const f of a.torches||[])if(at(f.x,f.y,(f.radius||84)+18))paintTorch(q,t,f);
@@ -7861,7 +7886,7 @@ function renderer(canvas,sheets){
    if(at(x,y))actors.push({x,y,face:Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'),move:frac<1,sprite:n.sprite,npc:true,guildLevel:n.guildLevel||0});
   }
   for(const z of q.monsters||[])if(at(z.x,z.y,88))actors.push(z);
-  actors.push({x:p.x,y:p.y,face:q.dir,move:q.move,sprite:q.skin,player:true,guildLevel:p.guildLevel||0});
+  if(!q.hidePlayer)actors.push({x:p.x,y:p.y,face:q.dir,move:q.move,sprite:q.skin,player:true,guildLevel:p.guildLevel||0});
   actors.sort((g,h)=>(openGuild?(g.guildLevel||0)-(h.guildLevel||0):0)||g.y-h.y);
   let deckDrawn=false;
   const upstairsAlpha=openGuild?TowerOpenGuild.upperAlpha(a,p,p.guildLevel):1;
@@ -7874,7 +7899,7 @@ function renderer(canvas,sheets){
     const n=z.prop,fade=p.x>n.x-6&&p.x<n.x+n.w+6&&(p.y>n.y+12||wide&&n.kind==='guildTower'&&Math.abs(p.x-(n.x+n.w/2))<79)&&p.y<n.y+n.h-7&&
        (n.kind==='guildHouse'||n.kind==='guildTower'||n.kind==='smallhouse'||(a.theme==='city'&&n.kind==='decor'&&n.w===48&&n.h===56));
     if(fade)g.globalAlpha=.48;
-    prop(n,t,cold,lightMode,reducedMotion);
+    prop(n,t,cold,lightMode,reducedMotion,ownedFarm);
     if(fade)g.globalAlpha=1;
     continue;
    }
@@ -7922,7 +7947,9 @@ function renderer(canvas,sheets){
   dust(p.map,t,props);
   function plaque(text,x,y,style=cold?'cool':'plain'){
    g.font='10px '+PIXEL;const w=Math.ceil(g.measureText(text).width)+10,xx=Math.round(x-w/2);
-   board(xx,y,w,16,style==='warning'?'cool':style);g.fillStyle=style==='warning'?'#efb786':CREAM;g.fillText(text,xx+5,y+12);
+   board(xx,y,w,16,style==='warning'?'cool':style);
+   if(style==='weathered'){R(xx+4,y+2,6,1,'#75564a');R(xx+w-14,y+13,6,1,'#8e6e55');R(xx+1,y+5,1,4,'#c29b6d');}
+   g.fillStyle=style==='warning'?'#efb786':CREAM;g.fillText(text,xx+5,y+12);
   }
   if(p.map==='guild'&&!openGuild){
    plaque('VERSAMMLUNG',75,239);plaque('SCHLAFSAAL',562,239);plaque('EMPFANG',320,137);plaque('GILDENBRETT',490,270);plaque('↑',121,128);plaque('↑',519,128);
@@ -7937,6 +7964,11 @@ function renderer(canvas,sheets){
   }
   if(p.map==='smithy')plaque('AMBOSS',321,244);
   for(const sign of (openGuild?a.guildLabels:a.signs)||[])if(at(sign.x,sign.y,90)&&(!openGuild||(sign.guildLevel||0)===p.guildLevel))plaque(sign.text,sign.x,sign.y,sign.style);
+  if(a.farmNotice&&at(a.farmNotice.x,a.farmNotice.y,80)){
+   const {x,y}=a.farmNotice,lines=ownedFarm?[TowerHomestead.notice(p)]:['Verlassen.','Anfragen bei der Gilde.'];
+   for(const dx of [-13,12]){R(x+dx,y+9,4,24,'#534139');R(x+dx+1,y+10,1,21,'#ad845f');}
+   lines.forEach((s,i)=>plaque(s,x,y+i*14,'weathered'));
+  }
   for(const e of a.edgeWarps||[]){
    const [lo,hi]=e.range||[];if(![lo,hi].every(Number.isFinite))continue;
    const along=Math.round((lo+hi)/2),axis=e.edge==='east'||e.edge==='west';
@@ -10140,6 +10172,9 @@ function debugPanel(){
   ['+100 Gold','Gold gutschreiben','coin',command('gold',100)],
   ['+100 EXP','Erfahrung hinzufügen','scroll',command('xp',100)],
   group('Spieluhr'),...[[360,'06:00'],[720,'12:00'],[1050,'17:30'],[1260,'21:00'],[119,'01:59']].map(([m,t])=>['Uhr '+t,'Uhr stellen','torch',command('clock',m)]),
+   group('Alter Hof'),
+  ['Zum Hof teleportieren','Springt zum Hofeingang, auch ohne Schlüssel.','leaf',()=>{if(game.debug('farm-teleport'))close(false);}],
+  ['Hof-Schlüssel geben','Öffnet nur das Hofhaus und setzt „Dein neues Zuhause“.','key',command('farm-key'),TowerHomestead.owned(game.s)?'Erhalten':'Bereit'],
   group('Inventar'),
   ['Inventar füllen','Freie Plätze mit Schleimgel füllen','gel',command('bag-fill')],
   ['Inventar leeren','Nur die Tasche, nicht das Lager, leeren','pack',command('bag-empty')],
@@ -10153,9 +10188,22 @@ function debugPanel(){
   group('Gegenstände'),...keys.map(id=>[nameOfItem(id),'5 Stück hinzufügen',shownIcon(GOODS[id]?.icon,'pack'),command('item',[id,5])])
  ]);
 }
+function peekFarmhouse(){
+ panel('farmWindow','Durch das Seitenfenster','Hinter der staubigen Scheibe siehst du das alte Bett und eine Pfütze auf den Dielen.',[],[
+  ['Wegschauen','','',()=>close(false)]
+ ]);
+ const mini=elem('canvas','farmWindowView');
+ mini.width=360;mini.height=225;mini.setAttribute('role','img');mini.setAttribute('aria-label','Blick ins staubige Hofhaus mit altem Bett und kaputten Fenstern');
+ $('pane-content').append(mini);
+ const area=MAP.farmhouse;
+ const glimpse={area,s:{...game.s,map:'farmhouse',x:170,y:173},nearest:()=>null,count:()=>0,hidePlayer:true,lightingMood:'day'};
+ renderer(mini,art)(glimpse,0,{x:91,y:56,w:mini.width,h:mini.height});
+}
 function act(){
  if(startMode||ui||game.dying)return;
  const n=game.nearest(), result=game.act(n);
+ if(result==='farmWindow'){peekFarmhouse();return;}
+ if(result==='farmLockedDoor'||result==='farmNotice')return;
  if(result==='closedShop'||result==='slept')return;
  if(result==='weeklyMarket'){weeklyMarket(n.weekly);return;}
  if(result==='friend'){talkToTown(n.friend);return;}
