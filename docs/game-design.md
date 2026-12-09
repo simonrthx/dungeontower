@@ -159,13 +159,50 @@ Gold kauft Grundbedarf, aber echter Fortschritt braucht Material aus dem Turm. D
 | Küchentheke Gildenhalle | Essen mit kurzem Buff |
 | Wandernder Händler (Checkpoints) | Kleines Sortiment mit einem besonderen Item |
 
-Alle Preise, Drops und Werte stehen in einer zentralen Balance-Datei.
+Alle Preise, Drops und Werte stehen in einer zentralen Balance-Datei. Rucksack-Ausbau und Lager stehen im Abschnitt „Inventar und Lager“.
 
 **Balance-Ziele**
 
 - Ebene 1 ist mit Startausrüstung schaffbar
 - Ebene 3 braucht ein Upgrade oder Stufe 4 bis 5
 - Ebene 5 braucht gezielte Vorbereitung (Tränke, Waffe +2 oder +3)
+
+## Inventar und Lager
+
+Die Tasche begleitet die Figur in den Turm. Die Truhe im Haus und das Lager im Handwerksviertel greifen auf denselben Vorrat zu.
+
+| Rucksack | Plätze | Preis für den Ausbau |
+| --- | ---: | ---: |
+| Starttasche | 24 | – |
+| Ausbaustufe 1 | 30 | 65 G |
+| Ausbaustufe 2 | 36 | 140 G |
+| Ausbaustufe 3 | 48 | 260 G |
+
+| Regel | Wert |
+| --- | ---: |
+| Stapel für stapelbare Gegenstände | höchstens 99 |
+| Ausrüstung | 1 Stück pro Platz |
+| Gemeinsames Lager | 80 Plätze insgesamt |
+| Beute, die nicht mehr in die Tasche passt, bleibt am Boden | 60 s |
+
+**Tasche und Gegenstände**
+
+- Mit **I** öffnet sich die Tasche. Die Tabs heißen **Alles**, **Ausrüstung**, **Verbrauchbares**, **Material** und **Quest-Items**.
+- **Sortieren** ordnet zuerst nach Typ, dann nach Seltenheit, dann nach Name. Favoriten bleiben an ihrem Platz und lassen sich nicht verkaufen.
+- Ziehen verschiebt Gegenstände. **Shift + Ziehen** fragt nach der Teilmenge eines Stapels. Auf dem Touchscreen gibt es dafür **Teilen**.
+- Der Tooltip zeigt Name, Seltenheit, Typ, Werte, Boni, Schmiedestufe und Verkaufswert. Bei Ausrüstung zeigt er den Vergleich: Grün ist besser, Rot schlechter. Materialien nennen ihre Werkstätten.
+- Rechtsklick öffnet die passenden Aktionen. Doppelklick legt Ausrüstung direkt an. Ab **Selten** fragt das Spiel beim Ausziehen und Ablegen nach.
+- Tränke lassen sich auf den Schnellzugriff **Q** oder **R** ziehen.
+- Ist die Tasche voll, bleibt Beute ab dem ersten gescheiterten Aufheben 60 Sekunden liegen. Kurz vor dem Verschwinden blinkt sie. Der Hinweis „Tasche voll“ erscheint einmal, auch wenn mehrere Gegenstände liegen bleiben. Selbst abgelegte Gegenstände bleiben ebenfalls 60 Sekunden liegen.
+
+**Lager und Werkstätten**
+
+- Die Truhe im Haus und das Stadtlager zeigen denselben Bestand. Einlagern und Entnehmen geht per Klick oder Ziehen.
+- **Material einlagern** verschiebt nur Materialien, die bereits im Lager liegen, solange Platz ist. Favoriten und andere Gegenstände bleiben in der Tasche.
+- Schmiede und Alchemist nutzen Material aus Tasche und Lager automatisch für Upgrades und Rezepte. Das Material muss nicht vorher abgeholt werden.
+- Tasche, Rucksack-Ausbau, Favoriten, Schnellzugriff und Lager bleiben im Spielstand erhalten.
+
+**Entwicklermodus (F2):** Inventar füllen oder leeren und Taschengröße setzen.
 
 ## Charaktererstellung
 
@@ -309,7 +346,7 @@ Die gesamte Oberfläche ist ein Pixel-Overlay im Spiel, nicht HTML um das Spielf
 
 | Taste | Fenster |
 | --- | --- |
-| I | Tasche |
+| I | Tasche mit Gegenstands-Tabs und Sortierung |
 | C | Figur mit Paper-Doll, Stats, Beziehungen |
 | K | Talente |
 | J | Aufträge |
@@ -367,16 +404,19 @@ Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, di
 
 ## Roadmap und offene Fragen
 
-Phase 1 bis 3 sind umgesetzt, Phase 4 ist an Codex übergeben. Phase 5 bis 8 bauen auf den Abschnitten oben auf.
+Phase 1 bis 5 und das Inventar-Update sind umgesetzt. Phase 6 ist geplant.
 
-1. Phase 1: Stadt, UI-Design-System, Charakter und Ausrüstung (fertig)
-2. Phase 2: betretbare Orte, Gildenhalle als Ebene 0, Turmtor, Ebene 1 mit Kampf (fertig)
-3. Phase 3: Feinschliff, größere Welt mit Vierteln und Gebieten, Minimap, Weltkarte (fertig)
-4. Phase 4: Kern-Loop, Kampfgefühl, Ebenen 1 bis 5, Checkpoint, Loot, Talente, Gildenrang (in Arbeit)
-5. Phase 5: Titelbildschirm, Charaktererstellung, Klassenwahl-Zeremonie
-6. Phase 6: Musik, Effekte, Umgebungsgeräusche
-7. Phase 7: Tag/Nacht, Öffnungszeiten, NPC-Tagesabläufe
-8. Phase 8: NPC-Beziehungen, Geschenke, Herz-Szenen
+| Etappe | Inhalt | Stand |
+| --- | --- | --- |
+| Phase 1 | Stadt, UI-Design-System, Charakter, Ausrüstung | Fertig |
+| Phase 2 | Betretbare Orte, Gildenhalle, Turmtor, Kampf auf Ebene 1 | Fertig |
+| Phase 3 | Größere Welt mit Vierteln und Gebieten, Minimap, Weltkarte | Fertig |
+| Phase 4 | Kern-Loop, Kampfgefühl, Ebenen 1 bis 5, Checkpoint, Loot, Talente, Gildenrang | Fertig |
+| Phase 5 | Titelbildschirm, Charaktererstellung, Klassenwahl-Zeremonie | Fertig |
+| Inventar-Update | Tasche, Rucksack-Ausbau, Lager, Materialzugriff | Fertig |
+| Phase 6 | Musik, Effekte, Umgebungsgeräusche | Geplant |
+| Phase 7 | Tag/Nacht, Öffnungszeiten, NPC-Tagesabläufe | Geplant |
+| Phase 8 | NPC-Beziehungen, Geschenke, Herz-Szenen | Geplant |
 
 **Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
 
