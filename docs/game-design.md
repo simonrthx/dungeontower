@@ -245,7 +245,7 @@ Musik und Geräusche tragen einen großen Teil der gemütlichen Stimmung. Jedes 
 | --- | --- | --- |
 | Titel | Titelbildschirm | ruhig, etwas episch |
 | Stadt Tag | Stadt, Viertel | fröhlich, Akustikgitarre, Flöte |
-| Stadt Nacht | Stadt ab 20 Uhr | ruhig, Spieluhr, Piano |
+| Stadt Nacht | Stadt ab 20 Uhr und bis 02 Uhr | ruhig, Spieluhr, Piano |
 | Gildenhalle | Turm Ebene 0 | lebhaft, Tavernen-Feeling |
 | Wald | Wald | luftig, Natur |
 | Turm Ebene 1 bis 2 | Dungeon | geheimnisvoll, nicht bedrohlich |
@@ -271,15 +271,18 @@ Musik und Geräusche tragen einen großen Teil der gemütlichen Stimmung. Jedes 
 
 ## Tag/Nacht und Leben in der Stadt
 
-Ein Spieltag dauert etwa 20 Minuten Echtzeit und läuft von 6:00 bis 2:00 Uhr. Die Stadt verändert sich sichtbar über den Tag.
+Die Stadt verändert sich sichtbar über den Tag. Die Spieluhr und der Wochentag stehen beim Gold.
 
-**Zeit**
+| Regel | Wert |
+| --- | --- |
+| Ein Spieltag | 20 Minuten aktive Spielzeit, von 06:00 bis 02:00 Uhr |
+| Schlafen | Bett im Haus oder im Gildenschlafsaal. Es ist danach 06:00 Uhr. |
+| Um 02:00 Uhr im Freien | Du wachst im Haus auf und verlierst 5 % deines Goldes (mindestens 1 G, wenn du Gold hast). |
+| Um 02:00 Uhr drinnen | Ein neuer Tag beginnt ohne Goldverlust. |
 
-- Uhr und Wochentag oben rechts neben dem Gold
-- Zeit läuft in der Stadt und den Gebieten außerhalb. Im Turm pausiert sie, damit der Dungeon nicht unter Zeitdruck steht
-- Schlafen in Dein Haus springt zum nächsten Morgen und speichert
-- Wer um 2:00 Uhr noch draußen ist, bricht zusammen und wacht zu Hause auf (kleiner Goldverlust)
-- 7 Wochentage, später Jahreszeiten
+- In Stadt, Wald, Trainingsgebiet und sicheren Innenräumen läuft die Uhr. In Turmkammern und am Checkpoint pausiert sie.
+- Spielmenüs halten die Zeit an. Schlafen speichert und füllt LP und MP auf.
+- Die Woche hat sieben Tage. Jahreszeiten kommen später.
 
 **Stadtlicht und Stadtgärten im Playtest**
 
@@ -289,57 +292,62 @@ Ein Spieltag dauert etwa 20 Minuten Echtzeit und läuft von 6:00 bis 2:00 Uhr. D
 | Markt | Terrakottagefäße, kräftige Blüten und dunkle Eisenlaternen. |
 | Wohnviertel und Lindenpark | Holzbeete, lockere Wildblumen und niedrigere Gartenlaternen. |
 
-- **L** oder **Pause → Lichtstimmung** wechselt zwischen **Tageslicht** und **Abendblau**. Die Auswahl bleibt gespeichert.
+- **L** oder **Pause → Lichtstimmung** wechselt zwischen **Automatisch**, **Tageslicht** und **Abendblau**. Die Auswahl bleibt gespeichert.
 - Im Abendblau zeichnen Laternen warme Lichtflecken auf den Weg. Fenster und Kamin leuchten. Der Brunnen und der Teich spiegeln Licht.
 - Figuren, Wege und Schilder bleiben lesbar. Die Option **Weniger Bewegung** beruhigt flackerndes Licht.
 - Die Umschaltung ist rein visuell. Sie ändert weder Uhrzeit noch Ladenzeiten, NPCs oder Kampfwerte.
 
-**Geplanter Tag/Nacht-Ablauf**
+**Automatischer Tag/Nacht-Ablauf**
 
 | Tageszeit | Uhrzeit | Wirkung |
 | --- | --- | --- |
 | Morgen | 6 bis 9 Uhr | Roségoldenes Licht |
 | Tag | 9 bis 17 Uhr | Helle Farben |
 | Abend | 17 bis 20 Uhr | Warmes Orange und lange Schatten |
-| Nacht | 20 bis 2 Uhr | Kühles Blau. Laternen und Fenster leuchten. |
+| Nacht | 20 bis 02 Uhr | Kühles Blau. Laternen und Fenster leuchten. |
 
-**Leben in der Stadt**
+**Öffnungszeiten**
 
-- Läden haben Öffnungszeiten (z. B. Schmiede 9 bis 17 Uhr, Taverne 12 bis 1 Uhr)
-- NPCs haben Tagesabläufe: Arbeit, Mittagspause, Abend in der Taverne, nachts zu Hause
-- Die Taverne füllt sich abends, auf dem Turmplatz ist mittags mehr los
-- Markttag einmal pro Woche mit zusätzlichen Ständen
-- Später: Wetter (Regen, Nebel) mit eigener Stimmung
+| Ort | Geöffnet |
+| --- | --- |
+| Schmiede | 09:00 bis 17:00 |
+| Ausrüstung, Markt | 08:00 bis 18:00 |
+| Elvas Kräuterstube | 08:00 bis 19:00 |
+| Goldene Laterne | 12:00 bis 01:00 |
+| Zusätzliche Samstagsstände | Samstag, 08:00 bis 18:00 |
+
+- Die sechs wichtigen Figuren wechseln zwischen Arbeit, Mittagspause, Taverne und Nachtquartier. Mira ist für neue Anwärter am Empfang zu finden.
+- Am Turmplatz ist mittags mehr los. Abends kommen mehr Gäste in die Taverne.
+- An geschlossenen Läden stehen die Öffnungszeiten. Die Türen führen nicht hinein.
+- Später: Wetter wie Regen und Nebel.
 
 ## NPCs und Beziehungen
 
-Jeder wichtige NPC hat eine Freundschaftsstufe von 0 bis 10 Herzen. Freundschaft bringt Vorteile im Spiel und kleine Geschichten.
+Sechs Personen haben eigene Freundschaften. Im Figurenfenster findest du ihre Porträts, Herzen und entdeckten Lieblingsgeschenke.
 
-**Startbesetzung** (Namen außer Mira sind Vorschläge)
+| Person | Wo du sie oft findest | Vorteile |
+| --- | --- | --- |
+| Mira | Gildenempfang | Boss-Tipps und zusätzliche Gildenaufträge |
+| Jora | Schmiede | Rabatt und bessere Erfolgschance bei Aufwertungen |
+| Elva | Kräuterstube | Alternative Rezepte für Heil-, Mana- und Ausweichtränke |
+| Greta | Goldene Laterne | Spezialgerichte und länger anhaltende Stärkungen |
+| Benno | Galerie am ersten Tor | Turmgeschichten und Hinweise auf Geheimräume |
+| Pip | Trainingsgelände | Kleine Aufträge und Geschichten. Ein Turmbegleiter ist später möglich. |
 
-| NPC | Ort | Rolle | Belohnungen durch Freundschaft |
-| --- | --- | --- | --- |
-| Mira | Gildenhalle | Empfang, Aufträge, Klassenwahl | Bessere Aufträge, Hinweise zu Bossen |
-| Bruno | Schmiede | Schmied | Rabatt, höhere Erfolgschance beim Schmieden |
-| Elva | Alchemist | Alchemistin | Neue Trankrezepte |
-| Greta | Taverne | Wirtin | Spezialgerichte mit längeren Buffs |
-| Kaspar | Turmtor | Torwächter | Geschichten über den Turm, Geheimraum-Hinweise |
-| Pip | Gildenhalle | Junger Abenteurer | Begleitet später einen Turmlauf (offen) |
+| Freundschaft | Wert |
+| --- | ---: |
+| Ein Herz | 20 Punkte, maximal 10 Herzen |
+| Erstes Gespräch pro Tag | +4 Punkte |
+| Lieblingsgeschenk | +12 Punkte |
+| Gemocht / neutral | +8 / +3 Punkte |
+| Unbeliebt | −4 Punkte |
+| Lange nicht gesprochen oder beschenkt | Nach 5 Tagen ohne Kontakt −2 Punkte je weiterem Tag |
+| Herz-Szenen | Bei 2, 4, 6 und 8 Herzen |
 
-**Freundschaft aufbauen**
-
-- Einmal am Tag ansprechen gibt Punkte
-- 1 Geschenk pro Tag: Lieblings-, gemochte, neutrale und unbeliebte Geschenke pro NPC
-- NPC-Aufträge, z. B. Bruno braucht 5 Käferpanzer
-- Freundschaft sinkt langsam, wenn man einen NPC lange ignoriert
-
-**Herz-Szenen:** Bei 2, 4, 6 und 8 Herzen eine kurze Szene mit Dialog, die beim nächsten Betreten des passenden Orts startet.
-
-**Dialogsystem**
-
-- Dialoge als Daten mit Bedingungen: Tageszeit, Wochentag, Herzen, höchste Ebene, aktive Quest
-- Täglich wechselnde Zeilen, Reaktionen auf Fortschritt ("Du warst schon auf Ebene 3?")
-- Beziehungsübersicht als Tab im Figurenfenster: Porträt, Herzen, Lieblingsgeschenke (nach Entdeckung)
+- Ein Geschenk pro Person und Spieltag. Die Reaktion verrät, ob die Person es mag.
+- Figuren können dich um Material bitten, etwa Jora um Käferpanzer. Diese Bitten sind unabhängig vom Gildenbrett.
+- Szenen warten am passenden Ort, bis du sie ansiehst. Jede Szene wird nur einmal abgeschlossen.
+- Gespräche reagieren auf Tageszeit, Wochentag, Herzen, erreichte Ebene und aktive Aufträge.
 
 ## UI, HUD und Design System
 
@@ -348,7 +356,7 @@ Die gesamte Oberfläche ist ein Pixel-Overlay im Spiel, nicht HTML um das Spielf
 **HUD**
 
 - Oben links: Name und Stufe, HP, MP, EXP, darunter Ort und aktive Quest
-- Oben rechts: Gold, später Uhrzeit und Wochentag
+- Oben rechts: Gold, Uhrzeit und Wochentag
 - Unten mittig: Hotbar mit Skills 1 bis 4 und Trank (Q), Cooldowns sichtbar
 - Unten rechts: Minimap mit Gebietsname, Spielerpfeil, Gebäude-Icons, Ausgängen, Questziel
 - Alle Elemente mit gleichem Randabstand, nichts wird am Bildrand abgeschnitten
@@ -416,7 +424,7 @@ Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, di
 
 ## Roadmap und offene Fragen
 
-Phase 1 bis 6 und das Inventar-Update sind umgesetzt. Als Nächstes folgt das Stadtleben mit Tag und Nacht.
+Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind ebenfalls fertig.
 
 | Etappe | Inhalt | Stand |
 | --- | --- | --- |
@@ -428,14 +436,13 @@ Phase 1 bis 6 und das Inventar-Update sind umgesetzt. Als Nächstes folgt das St
 | Inventar-Update | Tasche, Rucksack-Ausbau, Lager, Materialzugriff | Fertig |
 | Phase 6 | Musik, Effekte, Umgebungsgeräusche und Audio-Optionen | Fertig |
 | Stadtgärten und Licht | Blumenbeete, Laternen, manuelle Lichtstimmung | Fertig |
-| Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Geplant |
-| Phase 8 | NPC-Beziehungen, Geschenke, Herz-Szenen | Geplant |
+| Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Fertig |
+| Phase 8 | NPC-Beziehungen, Geschenke, Gefallen und Herz-Szenen | Fertig |
 
 **Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
 
 **Offene Fragen**
 
-- [ ] Soll die Zeit im Turm wirklich pausieren oder langsamer weiterlaufen?
 - [ ] Spezialisierungen für Krieger und Jäger festlegen
 - [ ] Gibt es Romanzen bei NPCs oder nur Freundschaft?
 - [ ] Kann Pip als Begleiter in den Turm mitkommen?
