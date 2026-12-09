@@ -1,1 +1,390 @@
 # Turm der Prüfungen – Game Design Document
+
+Dec 9, 2026 · @Simon
+
+## Vision
+
+Turm der Prüfungen ist ein gemütlicher 2D-Top-Down-Dungeon-Crawler: Man lebt in einer Stadt am Fuß eines Turms mit 100 Ebenen und kämpft sich Ebene für Ebene nach oben. Die Stadt wächst mit dem eigenen Fortschritt.
+
+**Design-Säulen**
+
+- **Gemütlich trifft Abenteuer:** Die Stadt ist warm und sicher, der Turm ist spannend. Beides wechselt sich ständig ab.
+- **Jeder Ausflug lohnt sich:** Auch ein kurzer Turmbesuch bringt Material, Gold oder Fortschritt.
+- **Die Welt reagiert:** Neue Läden, NPCs und Gebiete schalten sich durch Fortschritt frei.
+- **Datengetrieben:** Neue Ebenen, Gegner, Items und Orte entstehen über Daten, nicht über neuen Code.
+
+**Stil:** Warme, gesättigte Pixel-Art im Geist moderner Life-Sim-Spiele (Referenz für die Stimmung: Stardew Valley, Witchbrook, Haunted Chocolatier). Eigene Assets, nichts aus diesen Spielen übernommen.
+
+**Tech-Stack:** Phaser 3, TypeScript, Vite. Läuft im Browser. Entwicklung mit Codex, eigene Assets in Aseprite.
+
+**Kampf:** Echtzeit, mit Ausweichrolle und Skills auf der Hotbar.
+
+## Kern-Loop
+
+Der Spieler pendelt zwischen Turm und Stadt. Jeder Durchlauf macht ihn stärker und öffnet den Weg zur nächsten Ebene.
+
+1. In der Gildenhalle einen Auftrag vom Gildenbrett annehmen
+2. Über die Treppe und das große Tor in den Turm
+3. Räume säubern, Boss besiegen, Gold, Material und Ausrüstung sammeln
+4. Über Portal, Rückkehrrolle oder Teleportkristall zurück in die Stadt
+5. Verkaufen, Tränke herstellen lassen, Ausrüstung schmieden, Talente vergeben
+6. Auftrag abgeben, Gildenrang steigt, nächste Ebene wird erreichbar
+
+Ziel: Ein Durchlauf von Stadt zu Stadt dauert 10 bis 20 Minuten.
+
+## Welt
+
+Die Welt besteht aus Gebieten, die über Kartenränder (Edge-Warps) verbunden sind. Innenräume sind eigene Maps, die man über Türen betritt und verlässt.
+
+### Stadt (ca. 100x80 Tiles)
+
+| Viertel | Lage | Orte |
+| --- | --- | --- |
+| Zentrum | Norden | Turm mit Gildeneingang, Turmplatz mit Brunnen |
+| Handwerksviertel | Westen | Schmiede, Ausrüstungsladen, Lager, Schreinerei (gesperrt) |
+| Marktviertel | Osten | Alchemist, Taverne, Marktstände mit wechselnden Händlern |
+| Wohnviertel | Süden | Dein Haus, Nachbarhäuser, kleiner Park |
+| Stadttor | Süden | Ausgang zu den Feldern |
+
+### Gebiete außerhalb
+
+| Gebiet | Lage | Inhalt | Status |
+| --- | --- | --- | --- |
+| Trainingsgelände | Nordwest, neben dem Turm | Übungspuppen, Zielscheiben, Skills testbar ohne EXP | Phase 3 |
+| Wald | Westen | Kräuter und Holz sammeln, Bach, versteckter Pfad | Phase 3 |
+| See mit Steg | Osten | Angeln (später) | gesperrt |
+| Felder und Obstgarten | Süden, hinter dem Stadttor | Anbau (später) | gesperrt |
+
+### Gildenhalle (Turm, Ebene 0)
+
+- **Erdgeschoss:** Empfangstresen mit Mira (Klassenwahl, Aufträge, Rang), Gildenbrett, Tische mit Abenteurer-NPCs, Küchentheke mit Buff-Essen, Kamin, Treppe nach oben
+- **Obergeschoss:** großes Tor zu Ebene 1, Torwächter, Teleportkristall, Tafel mit Fortschritt
+- Ohne gewählte Klasse bleibt das Tor geschlossen
+
+## Turm
+
+Der Turm hat 100 Ebenen. Jede Ebene besteht aus 4 bis 6 Kampfräumen und einem Bossraum. Checkpoint-Ebenen liegen bei 5, 10, 20, 30 und so weiter.
+
+**Raumregeln**
+
+- Räume werden bei jedem Betreten aus Vorlagen der Ebene zusammengestellt
+- Türen schließen sich beim Kampf und öffnen sich, wenn alle Gegner besiegt sind
+- Gelegentlich Truhen, kleine Chance auf einen Geheimraum hinter einer rissigen Wand
+- Nach jedem Boss: Portal zurück zur Gilde oder Treppe zur nächsten Ebene
+
+**Ebenen 1 bis 5**
+
+| Ebene | Name | Gegner | Boss | Material |
+| --- | --- | --- | --- | --- |
+| 1 | Schleimgewölbe | Grüner, blauer, roter Schleim | Königsschleim: Sprungangriff, teilt sich bei 50 % | Schleimgel |
+| 2 | Pilzgrotte | Pilzlinge mit verlangsamenden Sporen | Alter Morchel: beschwört Pilzlinge, Sporenring | Sporenpulver |
+| 3 | Fledermaushöhle | Fledermäuse, Steinkäfer (vorne gepanzert) | Höhlenwächter-Käfer: Ansturm, an Wänden kurz betäubt | Fledermausflügel, Käferpanzer |
+| 4 | Irrlichtgang | Irrlichter (Fernkampf), Stachelfallen | Laternengeist: Licht- und Schattenphase, Fackeln im Raum | Irrlichtstaub |
+| 5 | Erster Checkpoint | wie Ebene 4, stärker | Wächter-Golem: langsame, schwere Angriffe | Golemkern |
+
+**Checkpoint-Halle (Ebene 5)**
+
+- Sicherer Raum ohne Gegner
+- Teleportkristall: einmal aktivieren, danach Reise zwischen Gildenhalle und Ebene 5
+- Wandernder Händler und Skill-Lehrer
+- Aufstieg zu Ebene 6 braucht Gildenrang E
+
+## Charakter, Klassen und Fortschritt
+
+Man startet als klassenloser Anwärter und wählt die Klasse bei Mira in der Gildenhalle. Ab Ebene 10 oder 20 folgt eine Spezialisierung.
+
+**Stats:** HP, MP, Stärke, Intelligenz, Geschick, Verteidigung, Tempo, Krit-Chance.
+
+| Klasse | Waffe | Start-Skills | Talentzweige | Spezialisierung (später) |
+| --- | --- | --- | --- | --- |
+| Krieger | Schwert und Schild | Schwung im Bogen, Schildstoß | Angriff, Verteidigung | offen |
+| Magier | Stab | Arkaner Stoß, Frostgeschoss | Arkan, Frost | Feuer, Eis oder Blitz |
+| Jäger | Bogen | Pfeil, Mehrfachschuss | Präzision, Beweglichkeit | offen |
+
+**Fortschritt**
+
+- Level-Up: Stats steigen nach Klassen-Daten, dazu 1 Talentpunkt
+- Talentbaum pro Klasse mit 6 bis 8 Knoten in zwei Zweigen (Taste K)
+- Neue Skills schalten sich bei bestimmten Stufen frei, Hotbar 1 bis 4 frei belegbar
+- Gildenrang F, E, D und so weiter steigt durch Aufträge und schaltet höhere Ebenen frei
+
+## Kampf
+
+Der Kampf ist Echtzeit und soll sich knackig anfühlen: Jeder Treffer gibt klares Feedback, jeder Gegnerangriff ist vorher erkennbar.
+
+**Steuerung**
+
+| Aktion | Taste |
+| --- | --- |
+| Bewegen | WASD |
+| Angriff | Linksklick oder J, Fernkampf zielt zur Maus |
+| Ausweichrolle | Leertaste oder Shift, Unverwundbarkeit, Cooldown ca. 0,8 s |
+| Skills | 1 bis 4 |
+| Trank | Q |
+| Interagieren | E |
+
+**Game Feel**
+
+- Hitstop ca. 50 ms, weißer Hit-Flash, Rückstoß, Partikel, Schadenszahlen (Krit gelb und größer)
+- Screen Shake nur bei Krits und Boss-Treffern
+- Gegner kündigen Angriffe ca. 0,4 s vorher an, Flächenangriffe mit Warnmarkierung am Boden
+- Eingabepuffer für Angriffe, kurze Unverwundbarkeit nach Treffern
+- Kurze Zeitlupe beim Boss-Kill
+
+**Tod und Rückkehr**
+
+- Bei 0 HP: Erwachen in der Gildenhalle, 10 % Gold verloren, die Hälfte des Materials der aktuellen Ebene verloren
+- Rückkehrrolle vom Alchemisten bringt ohne Verlust zurück zur Gilde
+
+## Ausrüstung, Loot und Wirtschaft
+
+Gold kauft Grundbedarf, aber echter Fortschritt braucht Material aus dem Turm. Das verbindet Stadt und Turm.
+
+**Ausrüstung**
+
+- Slots: Kopf, Brust, Beine, Füße, Haupthand, Nebenhand, Ring, Amulett
+- Angelegte Ausrüstung ist am Sprite sichtbar (Paper-Doll)
+- Seltenheit: Gewöhnlich, Ungewöhnlich, Selten, Episch, Legendär
+- Werte leicht zufällig (z. B. Angriff 8 bis 11), ab Selten 1 bis 2 Bonus-Eigenschaften (z. B. +5 % Krit, +10 MP)
+- Upgrade-Stufen +0 bis +10
+
+**Läden**
+
+| Ort | Funktion |
+| --- | --- |
+| Ausrüstungsladen | Kaufen und verkaufen, Angebot skaliert mit höchster Ebene |
+| Schmiede | Upgrades für Gold und Material der passenden Ebene, Erfolgschance sinkt ab +5 |
+| Alchemist | Tränke kaufen oder aus Material und Waldkräutern herstellen, Rückkehrrolle |
+| Taverne | Ausruhen, Gerüchte |
+| Küchentheke Gildenhalle | Essen mit kurzem Buff |
+| Wandernder Händler (Checkpoints) | Kleines Sortiment mit einem besonderen Item |
+
+Alle Preise, Drops und Werte stehen in einer zentralen Balance-Datei.
+
+**Balance-Ziele**
+
+- Ebene 1 ist mit Startausrüstung schaffbar
+- Ebene 3 braucht ein Upgrade oder Stufe 4 bis 5
+- Ebene 5 braucht gezielte Vorbereitung (Tränke, Waffe +2 oder +3)
+
+## Charaktererstellung
+
+Die Charaktererstellung ist der erste Eindruck des Spiels: Titelbildschirm, Figur gestalten, Ankunft in der Stadt, Klassenwahl bei Mira.
+
+**Ablauf**
+
+1. Titelbildschirm mit dem Turm im Hintergrund, Wolken ziehen vorbei: Neues Spiel, Fortsetzen, Optionen
+2. Figur gestalten: links große animierte Vorschau (in 4 Richtungen drehbar), rechts die Optionen
+3. Intro: Ankunft am Stadttor, kurzer Dialog, Questhinweis zur Gilde
+4. Klassenwahl bei Mira in der Gildenhalle
+
+**Optionen beim Gestalten**
+
+| Option | Auswahl |
+| --- | --- |
+| Name | Freitext, max. 12 Zeichen |
+| Hautton | 6 Töne |
+| Frisur | 8 Varianten |
+| Haarfarbe | 8 Farben |
+| Augenfarbe | 5 Farben |
+| Kleidungsfarbe Startoutfit | 4 Farben |
+| Herkunft | Bauernkind (+5 HP), Bücherwurm (+5 MP), Straßenkind (+3 % Tempo) |
+
+Dazu ein Zufalls-Button. Alle Optionen sind Paper-Doll-Schichten, damit die Figur im Spiel genauso aussieht wie in der Vorschau.
+
+**Klassenwahl bei Mira**
+
+- Drei Klassenkarten nebeneinander: animierte Vorschau der eigenen Figur mit Startausrüstung, Stat-Balken, Start-Skills, ein Satz zum Spielstil
+- Bestätigung mit kurzer Zeremonie (Licht-Effekt, Rang F wird vergeben)
+- Klassenwechsel bis Stufe 5 kostenlos bei Mira, danach nicht mehr
+
+## Audio
+
+Musik und Geräusche tragen einen großen Teil der gemütlichen Stimmung. Jedes Gebiet hat eine eigene Musik und Umgebungsgeräusche.
+
+**Musik**
+
+| Stück | Einsatz | Stimmung |
+| --- | --- | --- |
+| Titel | Titelbildschirm | ruhig, etwas episch |
+| Stadt Tag | Stadt, Viertel | fröhlich, Akustikgitarre, Flöte |
+| Stadt Nacht | Stadt ab 20 Uhr | ruhig, Spieluhr, Piano |
+| Gildenhalle | Turm Ebene 0 | lebhaft, Tavernen-Feeling |
+| Wald | Wald | luftig, Natur |
+| Turm Ebene 1 bis 2 | Dungeon | geheimnisvoll, nicht bedrohlich |
+| Turm Ebene 3 bis 5 | Dungeon | dunkler, mehr Spannung |
+| Boss | Bossräume | schnell, treibend |
+| Checkpoint | Checkpoint-Hallen | erleichtert, warm |
+
+**Effekte**
+
+- Schritte je nach Untergrund (Gras, Stein, Holz)
+- Türen, Kistentruhen, Einsammeln, Gold, Level-Up, Kauf, Schmieden (Erfolg und Fehlschlag)
+- Kampf: Schwung, Zauber, Pfeil, Treffer, Krit, Ausweichrolle, Gegner-Warnung, Gegner-Tod
+- UI: Fenster öffnen und schließen, Hover, Klick, Dialog-Tippgeräusch je NPC
+
+**Umgebung:** Vögel am Tag, Grillen in der Nacht, plätschernder Brunnen (räumlich, lauter in der Nähe), Kaminfeuer in der Gildenhalle, Tropfen und Wind im Turm.
+
+**Technik**
+
+- Weiche Überblendung (ca. 1 s) beim Gebietswechsel
+- Lautstärkeregler für Gesamt, Musik, Effekte und Umgebung in den Optionen
+- Musik wird in Dialogen leicht abgesenkt
+- Nur frei lizenzierte Audio-Dateien (z. B. CC0), jede Quelle in einer CREDITS.md vermerkt
+
+## Tag/Nacht und Leben in der Stadt
+
+Ein Spieltag dauert etwa 20 Minuten Echtzeit und läuft von 6:00 bis 2:00 Uhr. Die Stadt verändert sich sichtbar über den Tag.
+
+**Zeit**
+
+- Uhr und Wochentag oben rechts neben dem Gold
+- Zeit läuft in der Stadt und den Gebieten außerhalb. Im Turm pausiert sie, damit der Dungeon nicht unter Zeitdruck steht
+- Schlafen in Dein Haus springt zum nächsten Morgen und speichert
+- Wer um 2:00 Uhr noch draußen ist, bricht zusammen und wacht zu Hause auf (kleiner Goldverlust)
+- 7 Wochentage, später Jahreszeiten
+
+**Licht**
+
+| Tageszeit | Uhrzeit | Wirkung |
+| --- | --- | --- |
+| Morgen | 6 bis 9 Uhr | leicht rosé-goldener Ton |
+| Tag | 9 bis 17 Uhr | normale Farben |
+| Abend | 17 bis 20 Uhr | warmes Orange, lange Schatten |
+| Nacht | 20 bis 2 Uhr | dunkelblauer Ton, Laternen und Fenster leuchten |
+
+Lichtquellen (Laternen, Fenster, Brunnen, Kamin) bekommen weiche Lichtkreise, die nachts sichtbar werden.
+
+**Leben in der Stadt**
+
+- Läden haben Öffnungszeiten (z. B. Schmiede 9 bis 17 Uhr, Taverne 12 bis 1 Uhr)
+- NPCs haben Tagesabläufe: Arbeit, Mittagspause, Abend in der Taverne, nachts zu Hause
+- Die Taverne füllt sich abends, auf dem Turmplatz ist mittags mehr los
+- Markttag einmal pro Woche mit zusätzlichen Ständen
+- Später: Wetter (Regen, Nebel) mit eigener Stimmung
+
+## NPCs und Beziehungen
+
+Jeder wichtige NPC hat eine Freundschaftsstufe von 0 bis 10 Herzen. Freundschaft bringt Vorteile im Spiel und kleine Geschichten.
+
+**Startbesetzung** (Namen außer Mira sind Vorschläge)
+
+| NPC | Ort | Rolle | Belohnungen durch Freundschaft |
+| --- | --- | --- | --- |
+| Mira | Gildenhalle | Empfang, Aufträge, Klassenwahl | Bessere Aufträge, Hinweise zu Bossen |
+| Bruno | Schmiede | Schmied | Rabatt, höhere Erfolgschance beim Schmieden |
+| Elva | Alchemist | Alchemistin | Neue Trankrezepte |
+| Greta | Taverne | Wirtin | Spezialgerichte mit längeren Buffs |
+| Kaspar | Turmtor | Torwächter | Geschichten über den Turm, Geheimraum-Hinweise |
+| Pip | Gildenhalle | Junger Abenteurer | Begleitet später einen Turmlauf (offen) |
+
+**Freundschaft aufbauen**
+
+- Einmal am Tag ansprechen gibt Punkte
+- 1 Geschenk pro Tag: Lieblings-, gemochte, neutrale und unbeliebte Geschenke pro NPC
+- NPC-Aufträge, z. B. Bruno braucht 5 Käferpanzer
+- Freundschaft sinkt langsam, wenn man einen NPC lange ignoriert
+
+**Herz-Szenen:** Bei 2, 4, 6 und 8 Herzen eine kurze Szene mit Dialog, die beim nächsten Betreten des passenden Orts startet.
+
+**Dialogsystem**
+
+- Dialoge als Daten mit Bedingungen: Tageszeit, Wochentag, Herzen, höchste Ebene, aktive Quest
+- Täglich wechselnde Zeilen, Reaktionen auf Fortschritt ("Du warst schon auf Ebene 3?")
+- Beziehungsübersicht als Tab im Figurenfenster: Porträt, Herzen, Lieblingsgeschenke (nach Entdeckung)
+
+## UI, HUD und Design System
+
+Die gesamte Oberfläche ist ein Pixel-Overlay im Spiel, nicht HTML um das Spielfeld herum. Es gibt nur eine Schriftfamilie (Pixel- oder Bitmap-Font).
+
+**HUD**
+
+- Oben links: Name und Stufe, HP, MP, EXP, darunter Ort und aktive Quest
+- Oben rechts: Gold, später Uhrzeit und Wochentag
+- Unten mittig: Hotbar mit Skills 1 bis 4 und Trank (Q), Cooldowns sichtbar
+- Unten rechts: Minimap mit Gebietsname, Spielerpfeil, Gebäude-Icons, Ausgängen, Questziel
+- Alle Elemente mit gleichem Randabstand, nichts wird am Bildrand abgeschnitten
+
+**Fenster und Tasten**
+
+| Taste | Fenster |
+| --- | --- |
+| I | Tasche |
+| C | Figur mit Paper-Doll, Stats, Beziehungen |
+| K | Talente |
+| J | Aufträge |
+| M | Weltkarte mit Fog of War |
+| N | Minimap ein/aus |
+| Esc | Pause, Optionen |
+| F1 | UI-Galerie (Entwicklung) |
+| F2 | Debug-Menü (Entwicklung) |
+
+**Komponenten:** Panel (9-Slice), Button mit Zuständen, Inventar-Slot mit Seltenheitsrahmen, Tooltip mit Stat-Vergleich, Dialogbox mit Namensschild und Tippeffekt, Leisten für HP, MP, EXP und Boss-HP, Toast-Meldungen, Fenster mit Tabs. Alle Farben, Abstände und Rahmen kommen aus Design-Tokens.
+
+## Art- und Asset-Spezifikation
+
+Alle Grafiken folgen einem festen 16px-Grid, damit Platzhalter und eigene Assets aus Aseprite 1:1 austauschbar sind.
+
+**Grundregeln**
+
+- PNG mit Transparenz, keine Kantenglättung, ganzzahlige Skalierung
+- Warme Palette, Outline in dunklem Braun statt Schwarz
+- Dateinamen in kebab-case, alles unter /public/assets/
+- Aseprite-Export als Sprite Sheet + JSON mit benannten Animationen (z. B. walk-down, idle-left)
+
+**Formate**
+
+| Typ | Größe | Ordner |
+| --- | --- | --- |
+| Tiles | 16x16, als Tileset-Sheet | /assets/tiles/ |
+| Spieler und NPCs | 16x32 pro Frame | /assets/characters/ |
+| Kleine Gegner | 16x16 | /assets/enemies/ |
+| Bosse | 32x32 oder 48x48 | /assets/enemies/ |
+| Item- und Skill-Icons | 16x16 (Skills auch 24x24) | /assets/ui/icons/ |
+| UI-Panels | 9-Slice, z. B. 48x48 mit 16px-Rändern | /assets/ui/ |
+| Portraits für Dialoge | 48x48 | /assets/portraits/ |
+
+**Animationen für Figuren:** Zeilen = Richtung (unten, links, rechts, oben). Idle 2 Frames, Laufen 4, Angriff 3, Treffer 1.
+
+**Paper-Doll:** Jede Schicht (body, hair, head, chest, legs, feet, weapon-main, weapon-off) ist ein eigenes Sheet mit exakt demselben Layout wie der Körper. Beispiel: chest/leather-armor.png.
+
+**Gegner:** Idle 4 Frames, Bewegung 4, Angriffs-Ankündigung 2, Tod 4.
+
+## Technik und Architektur
+
+Phaser 3 mit TypeScript und Vite. Spielinhalte liegen als Daten in /src/data, die Logik liest sie nur.
+
+- **Daten:** Items, Klassen, Skills, Gegner, Loot-Tabellen, Ebenen, Raumvorlagen, Läden, NPCs, Dialoge, Aufträge
+- **Maps:** MapRegistry mit Größe, Layern, Kollision, Objekten, NPCs, Spawnpunkten. Türen sind Warps, Gebietsübergänge sind Edge-Warps
+- **Übergänge:** Fade zu Schwarz ca. 250 ms, Spieler steht am Ziel-Spawn in der richtigen Blickrichtung
+- **Kamera:** folgt dem Spieler mit Lerp, stoppt an Map-Rändern, kleine Räume zentriert
+- **Rendering:** pixelArt, roundPixels, Y-Sortierung, Culling außerhalb der Kamera
+- **Minimap:** wird pro Gebiet einmal aus den Map-Layern erzeugt und gecacht
+- **Balance:** alle Zahlen in einer zentralen Balance-Datei
+- **Spielstand:** localStorage mit Versionsnummer: Gebiet, Position, Inventar, Fortschritt, erkundete Bereiche, Beziehungen, Uhrzeit
+- **Debug-Menü (F2):** unverwundbar, Gold/Items/EXP geben, zu Ebene X springen, Gegner spawnen, Hitboxen anzeigen
+- **Doku für Codex:** AGENTS.md (Architektur, Konventionen, Start), /docs/game-design.md (dieses Dokument), /docs/assets.md
+
+## Roadmap und offene Fragen
+
+Phase 1 bis 3 sind umgesetzt, Phase 4 ist an Codex übergeben. Phase 5 bis 8 bauen auf den Abschnitten oben auf.
+
+1. Phase 1: Stadt, UI-Design-System, Charakter und Ausrüstung (fertig)
+2. Phase 2: betretbare Orte, Gildenhalle als Ebene 0, Turmtor, Ebene 1 mit Kampf (fertig)
+3. Phase 3: Feinschliff, größere Welt mit Vierteln und Gebieten, Minimap, Weltkarte (fertig)
+4. Phase 4: Kern-Loop, Kampfgefühl, Ebenen 1 bis 5, Checkpoint, Loot, Talente, Gildenrang (in Arbeit)
+5. Phase 5: Titelbildschirm, Charaktererstellung, Klassenwahl-Zeremonie
+6. Phase 6: Musik, Effekte, Umgebungsgeräusche
+7. Phase 7: Tag/Nacht, Öffnungszeiten, NPC-Tagesabläufe
+8. Phase 8: NPC-Beziehungen, Geschenke, Herz-Szenen
+
+**Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
+
+**Offene Fragen**
+
+- [ ] Soll die Zeit im Turm wirklich pausieren oder langsamer weiterlaufen?
+- [ ] Spezialisierungen für Krieger und Jäger festlegen
+- [ ] Gibt es Romanzen bei NPCs oder nur Freundschaft?
+- [ ] Kann Pip als Begleiter in den Turm mitkommen?
+- [ ] Story: Warum gibt es den Turm, und was wartet auf Ebene 100?
+- [ ] Zielplattform langfristig nur Browser oder auch Desktop (z. B. mit Electron oder Tauri)?
