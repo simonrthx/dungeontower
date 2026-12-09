@@ -52,14 +52,16 @@ Die Welt besteht aus Gebieten, die über Kartenränder (Edge-Warps) verbunden si
 | --- | --- | --- | --- |
 | Trainingsgelände | Nordwesten | Übungspuppen, Zielscheiben und Skills ohne EXP | Offen |
 | Wald | Westen | Kräuter, Holz, Bach und versteckter Pfad | Offen |
-| Alter Hof | Östlich vom Turm, über die Marktstraße | Hofhaus, verwildertes Feld und Wasser | Mit Miras Schlüssel |
+| Alter Hof | Östlich vom Turm, über die Marktstraße | Hofhaus, verwildertes Feld und Wasser | Außengelände ab Spielbeginn offen. Haus mit Miras Schlüssel. |
 | See mit Steg | Hinter dem Hof an dessen östlichem Rand | Später: Angeln | Gesperrt |
 | Südliche Felder | Hinter der Startstraße | Später: Anbau | Gesperrt |
 | Streuobstgarten | Südwesten | Heckenbeeren und Ada | Offen |
 
 ### Dein Hof
 
-- Die Straße vom Turmplatz nach Osten führt zum Hof. Vor der Anmeldung und Klassenwahl versperrt ein Zaun den Weg.
+- Die Straße vom Turmplatz nach Osten ist ab Spielbeginn frei. Feld, Teich und Hofplatz können ohne Schlüssel erkundet werden.
+- Am Eingang steht: „Verlassen. Anfragen bei der Gilde.“ Sobald du den Schlüssel hast, steht dort „Hof von <Spielername>“.
+- Die Haustür bleibt bis zur Schlüsselübergabe verschlossen. Beim Türgriff siehst du einen Hinweis auf Staub und ein altes Bett. Ein Seitenfenster gibt einen kurzen Blick ins Hofhaus frei, ohne dass du es betrittst.
 - Das Hofhaus hat ein schiefes Dach, Löcher, gesprungene Scheiben und eine verwitterte Tür. Drinnen stehen ein altes Bett und die gemeinsame Lagertruhe. Es gibt Spinnweben und eine Pfütze.
 - Rundherum liegen Unkraut, Steine, Baumstümpfe, ein kaputter Zaun und Wasser am Rand. Das Feld ist **30 × 20 Tiles** groß. Die Fläche ist für den späteren Anbau vorgesehen. Gärtnern geht noch nicht.
 - Das Bett speichert und lässt dich am nächsten Morgen aufwachen. Die Truhe teilt ihren Inhalt mit dem Stadtlager.
@@ -220,7 +222,7 @@ Die Tasche begleitet die Figur in den Turm. Die Truhe im Hofhaus und das Lager i
 - Schmiede und Alchemist nutzen Material aus Tasche und Lager automatisch für Upgrades und Rezepte. Das Material muss nicht vorher abgeholt werden.
 - Tasche, Rucksack-Ausbau, Favoriten, Schnellzugriff und Lager bleiben im Spielstand erhalten.
 
-**Entwicklermodus (F2):** Inventar füllen oder leeren und Taschengröße setzen.
+**Entwicklermodus (F2):** Inventar füllen oder leeren und Taschengröße setzen. „Zum Hof teleportieren“ und „Hof-Schlüssel geben“ sind getrennte Aktionen.
 
 ## Charaktererstellung
 
@@ -231,7 +233,7 @@ Das Spiel beginnt vor dem Stadttor. Nach der Charaktererstellung kannst du sofor
 1. Titelbildschirm mit dem Turm im Hintergrund, Wolken ziehen vorbei: Neues Spiel, Fortsetzen, Optionen
 2. Figur gestalten: links große animierte Vorschau (in 4 Richtungen drehbar), rechts die Optionen
 3. Auf der Straße vor dem Stadttor erscheint der Hinweis „Melde dich bei der Gilde im Turm an.“ Die Straße und der Marker führen zur Gilde.
-4. Bei Mira melden und eine Klasse wählen. Danach erhältst du den Hofschlüssel.
+4. Bei Mira melden und eine Klasse wählen. Danach erhältst du den Hofschlüssel. Er öffnet nur das Hofhaus. Den Hof selbst kannst du vorher erkunden.
 5. „Dein neues Zuhause“ führt zum Hof im Osten. Der Auftrag endet beim Betreten des Hofhauses.
 
 **Optionen beim Gestalten**
@@ -457,7 +459,7 @@ Phase 1 bis 8 sind im HTML-Playtest umgesetzt. Inventar und Stadtgärten sind eb
 | Stadtgärten und Licht | Blumenbeete, Laternen, manuelle Lichtstimmung | Fertig |
 | Phase 7 | Spieluhr, automatischer Tag/Nacht-Wechsel, Öffnungszeiten und NPC-Tagesabläufe | Fertig |
 | Phase 8 | NPC-Beziehungen, Geschenke, Gefallen und Herz-Szenen | Fertig |
-| Hof-Umbau | Start vor dem Stadttor, Hofschlüssel, Hofhaus und offene Gildenhalle | Fertig |
+| Hof-Umbau | Start vor dem Stadttor, frei zugänglicher Hof, Hofhaus mit Schlüssel und offene Gildenhalle | Fertig |
 
 **Später:** Ebenen 6 bis 10 und weitere Checkpoints, Spezialisierungen, Wetter und Jahreszeiten, Angeln am See, Hofreparaturen, Gärtnern auf dem Hof, Felder, Begleiter im Turm, eigene Assets für alle Platzhalter.
 
